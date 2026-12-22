@@ -12,36 +12,18 @@ only**: the music, speech and effects that come from the game's own ROM. Each ta
 ## Requirements
 
 - Windows 64-bit and Visual Pinball X **10.9** (tested on 10.9.0 Beta, Rev. 7328, 64-bit BGFX). VPX 10.8 cannot load it.
-- To build it: [Visual Studio 2022](https://visualstudio.microsoft.com/) with "Desktop development with C++",
-  [CMake](https://cmake.org/) 3.20 or newer, and [Git](https://git-scm.com/).
-
-There is no ready-made download yet: you build the plugin once, then copy three files.
 
 ## Install
 
-### 1. Build
+### 1. Download
 
-In PowerShell:
-
-```powershell
-git clone https://github.com/llyrric/vpxplugintableaudio.git
-cd vpxplugintableaudio
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
-```
-
-The plugin is now `build\Release\plugin-romvolume64.dll`. The VPX plugin headers it needs are included.
+Get `ROMVolume.zip` from the [latest release](https://github.com/llyrric/vpxplugintableaudio/releases/latest). Before you extract it, right-click the zip,
+choose Properties, tick **Unblock** if it is there, and press OK. (Or [build it yourself](#build-it-yourself).)
 
 ### 2. Copy to VPX
 
-Close VPX. Change the first line to your VPX 10.9 folder (the one with `VPinballX.exe` or `VPinballX_BGFX64.exe`):
-
-```powershell
-$vpx = "C:\vPinball\VPX 10.9"
-$to = "$vpx\plugins\romvolume"
-New-Item -ItemType Directory -Force $to
-Copy-Item build\Release\plugin-romvolume64.dll, package\plugin.cfg, package\romvolume.ini $to
-```
+Close VPX. Extract the zip and copy the `romvolume` folder in it to the `plugins` folder of your VPX 10.9 folder (the one with `VPinballX.exe` or `VPinballX_BGFX64.exe`).
+You then have, for example, `C:\vPinball\VPX 10.9\plugins\romvolume\plugin.cfg`.
 
 ### 3. Turn it on
 
@@ -100,7 +82,7 @@ The levels are in `romlevels.ini`, made next to the dll the first time you chang
 The SPIKE 2 VPX app starts its own VPX. If that is another VPX folder than the one above, install the plugin there too:
 
 1. Copy the dll and `plugin.cfg` to its `plugins\romvolume` folder.
-2. Copy `package\romvolume-legacy.ini` there **as `romvolume.ini`**, and set `Folder` in it to your first
+2. Copy `package\romvolume-legacy.ini` (also in the zip) there **as `romvolume.ini`**, and set `Folder` in it to your first
    `plugins\romvolume` folder. Both then share the same keys and levels.
 3. If that VPX uses another `VPinballX.ini`, turn the plugin on there as well.
 
@@ -124,9 +106,34 @@ Look for `ROMVolume` in `%APPDATA%\VPinballX\10.9\vpinball.log`.
 Muting by key was measured on tables from Sega, Capcom, Premier, Gottlieb, Alvin G, Game Plan, Atari, Zaccaria, International
 Concepts, Midway, Stern, Taito and Williams, and on Foo Fighters LE in the SPIKE 2 app. An actual AltSound pack has not been tested.
 
+## Build it yourself
+
+You need [Visual Studio 2022](https://visualstudio.microsoft.com/) with "Desktop development with C++",
+[CMake](https://cmake.org/) 3.20 or newer, and [Git](https://git-scm.com/).
+
+In PowerShell:
+
+```powershell
+git clone https://github.com/llyrric/vpxplugintableaudio.git
+cd vpxplugintableaudio
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release
+```
+
+The plugin is now `build\Release\plugin-romvolume64.dll`. The VPX plugin headers it needs are included.
+
+Then close VPX and copy the files, in the same PowerShell window. Change the first line to your VPX 10.9 folder (the one with `VPinballX.exe` or `VPinballX_BGFX64.exe`):
+
+```powershell
+$vpx = "C:\vPinball\VPX 10.9"
+$to = "$vpx\plugins\romvolume"
+New-Item -ItemType Directory -Force $to
+Copy-Item build\Release\plugin-romvolume64.dll, package\plugin.cfg, package\romvolume.ini $to
+```
+
 ## Update or remove
 
-- **Update:** close VPX, run `git pull`, build again and copy the new dll over the old one (in both VPX folders if you
+- **Update:** close VPX, download the latest release (or run `git pull` and build again) and copy the new dll over the old one (in both VPX folders if you
   use two). Keep your `romvolume.ini` and `romlevels.ini`.
 - **Turn off:** set `Enable = 0` in `VPinballX.ini`. **Remove:** also delete the `plugins\romvolume` folder.
 

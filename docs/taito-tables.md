@@ -22,8 +22,8 @@ fix, but have not been tested.
 
 ## The easy way
 
-You need the table, its ROM, and VPX 10.9 with the PinMAME plugin already working. Close VPX, download this repository,
-open PowerShell in its folder and run this with your own two paths:
+You need the table, its ROM, and VPX 10.9 with the PinMAME plugin already working. Close VPX, download
+`ROMVolume.zip` from the [latest release](https://github.com/llyrric/vpxplugintableaudio/releases/latest), extract it, open PowerShell in that folder and run this with your own two paths:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\fix-taito-table.ps1 -Table "C:\vPinball\Tables\Zarza (Taito do Brasil - 1982) v4.vpx" -Vpx "C:\vPinball\VPX 10.9\VPinballX.exe"
