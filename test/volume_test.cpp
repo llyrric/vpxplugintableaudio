@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Loads the real plugin dll in a small stand-in for VPX (same call order: plugins load, then the mixer
 // subscribes, then the game starts) and checks what the mixer would play. Also presses the remapped keys.
 // Usage: volume_test <folder holding plugin-romvolume64.dll, writable; its ini files are overwritten>

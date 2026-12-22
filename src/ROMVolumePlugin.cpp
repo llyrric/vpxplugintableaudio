@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // ROM Volume plugin for Visual Pinball X 10.9
 //
 // Adjusts the volume of the table's ROM sound only (not the PuP videos, backglass sounds, table

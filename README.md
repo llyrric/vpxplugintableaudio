@@ -143,4 +143,7 @@ Copy-Item build\Release\plugin-romvolume64.dll, package\plugin.cfg, package\romv
 your real plugin folder. `test\maker-test.ps1` (a list of tables) and `test\spike2-app-test.ps1` measure the sound of the
 real VPX; they contain paths of the author's cabinet, so edit them first.
 
-The headers in `third_party` come from [VPX](https://github.com/vpinball/vpinball) (its plugin SDK) and keep their own license headers.
+## License
+
+GPL-3.0-or-later, see [LICENSE](LICENSE). The headers in `third_party` come from the plugin SDK of
+[VPX](https://github.com/vpinball/vpinball) and keep their own license headers.

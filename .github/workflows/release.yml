@@ -25,7 +25,7 @@ jobs:
           New-Item -ItemType Directory out/package | Out-Null
           Copy-Item package/romvolume-legacy.ini out/package
           Copy-Item -Recurse docs, tools out
-          Copy-Item README.md out
+          Copy-Item README.md, LICENSE out
           @(
             "ROM Volume $env:GITHUB_REF_NAME"
             "Source code: https://github.com/$env:GITHUB_REPOSITORY/tree/$env:GITHUB_REF_NAME"
