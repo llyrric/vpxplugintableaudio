@@ -21,4 +21,6 @@ Enable: `VPX 10.9 settings to install\Enable ROM Volume plugin.cmd`.
 Test: copy the dll to an empty folder, then `build\Release\volume_test.exe <that folder>`.
 Real tests: `test\spike2-app-test.ps1` (SPIKE 2 app) and `test\maker-test.ps1` (a list of tables).
 
+Taito tables with a script error or a freeze on quit in VPX 10.9: see [docs/taito-tables.md](docs/taito-tables.md).
+
 The headers in third_party come from github.com/vpinball/vpinball (plugin SDK).
