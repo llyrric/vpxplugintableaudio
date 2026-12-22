@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.20)
+project(ROMVolumePlugin CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_library(ROMVolumePlugin MODULE src/ROMVolumePlugin.cpp)
+add_executable(volume_test test/volume_test.cpp)
+foreach(t ROMVolumePlugin volume_test)
+   target_include_directories(${t} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/vpx-plugin-sdk/plugins)
+   target_compile_definitions(${t} PRIVATE _CRT_SECURE_NO_WARNINGS UNICODE _UNICODE)
+   target_compile_options(${t} PRIVATE /utf-8 /Zc:__cplusplus /EHsc /W3)
+   set_target_properties(${t} PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
+endforeach()
+set_target_properties(ROMVolumePlugin PROPERTIES PREFIX "" OUTPUT_NAME "plugin-romvolume64")
